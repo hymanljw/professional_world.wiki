@@ -14,4 +14,4 @@
 ### 4. gem 'carrierwave-aws'
 * 通过AWS-SDK组件可以将上传的文件用AWS S3 存储。
 * `wiki` [https://github.com/sorentwo/carrierwave-aws](https://github.com/sorentwo/carrierwave-aws)
-### 
+### 5. 
