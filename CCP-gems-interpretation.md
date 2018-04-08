@@ -14,4 +14,19 @@
 ### 4. gem 'carrierwave-aws'
 * 通过AWS-SDK组件可以将上传的文件用AWS S3 存储。
 * `wiki` [https://github.com/sorentwo/carrierwave-aws](https://github.com/sorentwo/carrierwave-aws)
-### 5. 
+### 5. gem 'carrierwave_backgrounder'
+* 这个gem包通过后台任务来处理文件上传/处理的问题，CCP项目中的文件是上传到AWS上的，项目中我没有看到真正使用到`carrierwave_backgrounder`
+* `wiki`  [https://github.com/lardawge/carrierwave_backgrounder](https://github.com/lardawge/carrierwave_backgrounder)
+### 6. gem 'chardinjs-rails'
+* 一个可以搭建覆盖说明的组件，没有深入去研究，不是很重要的组件
+* 没有`wiki`，只有一个[`demo`](https://github.com/felipeclopes/chardinjs-example)
+### 7. gem 'charlock_holmes'
+* 使用ICU的Ruby字符编码检测库,同时可以将字符转换成需要的编码。
+* `检测：`在rails c 中检测字符的编码格式，`CharlockHolmes::EncodingDetector.detect('hello world')` #=> `{:type=>:text, :encoding=>"UTF-8", :ruby_encoding=>"UTF-8", :confidence=>15}`
+* `转换：`在rails c 中转换字符编码，`CharlockHolmes::Converter.convert('嗨咯',"UTF-8","GBK")` #=> `"嗨咯"`
+* `wiki` [https://github.com/brianmario/charlock_holmes](https://github.com/brianmario/charlock_holmes)
+### 8. gem 'coffee-rails'
+* 适用于Rails 的 `Coffee Script` 适配器， CoffeeScript是一套JavaScript的转译语言，语法更加的简洁。
+* Coffee Script需要单独去学习，这里不做深入研究。
+## 9. gem 'copy_carrierwave_file'
+##
