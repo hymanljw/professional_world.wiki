@@ -33,4 +33,5 @@
 ### 10. gem 'countries', require: 'countries/global'
 * 关于每个国家的各种有用信息都打包成一个国家的对象，例如currency(货币),country_code
 * `wiki` [https://github.com/hexorx/countries](https://github.com/hexorx/countries)
-### 11. 
+### 11. gem 'dalli'
+* 
