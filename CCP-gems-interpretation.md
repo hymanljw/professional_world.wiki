@@ -28,5 +28,9 @@
 ### 8. gem 'coffee-rails'
 * 适用于Rails 的 `Coffee Script` 适配器， CoffeeScript是一套JavaScript的转译语言，语法更加的简洁。
 * Coffee Script需要单独去学习，这里不做深入研究。
-## 9. gem 'copy_carrierwave_file'
-##
+### 9. gem 'copy_carrierwave_file'
+* 用来复制上传的文件，CCP中似乎没有用到，而且我感觉没什么用。有兴趣的话可以了解下： [https://github.com/equivalent/copy_carrierwave_file](https://github.com/equivalent/copy_carrierwave_file)
+### 10. gem 'countries', require: 'countries/global'
+* 关于每个国家的各种有用信息都打包成一个国家的对象，例如currency(货币),country_code
+* `wiki` [https://github.com/hexorx/countries](https://github.com/hexorx/countries)
+### 11. 
