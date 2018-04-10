@@ -55,3 +55,7 @@
 * `wiki` [https://github.com/kaminari/kaminari/wiki](https://github.com/kaminari/kaminari/wiki)
 ### 17. gem 'le'
 * Logentries 是一个实时的在线Log 收集和解析的管理平台，le 是Logentries 的ruby client。使用之前必须在Logentries上注册帐号，在配置文件中设置好token，Rails.logger = Le.new('LOGENTRIES_TOKEN')。
+### 18. gem 'ledermann-rails-settings'
+* 存储一些设置model实例对象的设置，在CCP中只做为用户浏览数据的分页设置。
+* [https://github.com/ledermann/rails-settings](https://github.com/ledermann/rails-settings)
+### 19. 
