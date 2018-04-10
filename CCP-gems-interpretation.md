@@ -33,5 +33,25 @@
 ### 10. gem 'countries', require: 'countries/global'
 * 关于每个国家的各种有用信息都打包成一个国家的对象，例如currency(货币),country_code
 * `wiki` [https://github.com/hexorx/countries](https://github.com/hexorx/countries)
-### 11. gem 'dalli'
-* 
+### 11. gem 'deathbycaptcha'
+* 用于图片验证码识别，这是一个第三方的服务，需要注册并获取client和token,<br/>   
+`client = DeathByCaptcha.new auth[:client], auth[:token], :http`
+* 在CCP中主要用于亚马逊页面的图片验证码识别，具体的使用场景还在研究。
+* `wiki` [https://github.com/infosimples/deathbycaptcha](https://github.com/infosimples/deathbycaptcha)
+### 12. gem 'devise_token_auth'
+* 为REST api 提供devise的登录注册接口，验证方式是access_token,而不是session。
+* `wiki` [https://www.jianshu.com/p/8068d539a539](https://www.jianshu.com/p/8068d539a539)  `github` [https://github.com/lynndylanhurley/devise_token_auth](https://github.com/lynndylanhurley/devise_token_auth)
+### 13. gem 'enumerize’
+* 枚举值，可以将model的字段值设置枚举范围，这是个比较简单的gem。
+* `wiki` [https://github.com/brainspec/enumerize](https://github.com/brainspec/enumerize)
+### 14. gem 'gibbon'
+* 封装了MailChimp api，Mailchimp是通过电子邮件订阅 RSS 的在线工具。
+* `wiki` [https://github.com/amro/gibbon](https://github.com/amro/gibbon)
+### 15. gem 'jquery-turbolink‘
+* jQuery插件，用于修复由于引入Turbolinks引起的事件绑定问题
+* `wiki` [https://github.com/kossnocorp/jquery.turbolinks](https://github.com/kossnocorp/jquery.turbolinks)
+### 16. gem 'kaminari'
+* 分页插件，功能非常灵活，配置简单。
+* `wiki` [https://github.com/kaminari/kaminari/wiki](https://github.com/kaminari/kaminari/wiki)
+### 17. gem 'le'
+* Logentries 是一个实时的在线Log 收集和解析的管理平台，le 是Logentries 的ruby client。使用之前必须在Logentries上注册帐号，在配置文件中设置好token，Rails.logger = Le.new('LOGENTRIES_TOKEN')。
