@@ -75,3 +75,35 @@ u1.has_role? :admin
 # 为用户添加角色（角色名可以随便定义）
 u1.add_role :admin
 ```
+### 5.使用pretender伪装用户
+* 添加三个action，一个用来获取用户列表，一个用来执行伪装动作，还有一个用来停止伪装。我将这个三个action放在personals_controller.rb文件里。
+```ruby
+  def identity
+ # 获取用户列表
+    @users = User.page(params[:page]).per(20)
+  end
+
+  def impersonate
+   # 执行伪装动作
+    user = User.find(params[:id])
+    impersonate_user(user)
+    redirect_to root_path
+  end
+
+  def stop_impersonating
+    # 结束伪装
+    stop_impersonating_user
+    redirect_to root_path
+  end
+
+# 同时需要配置好相应的路由
+```
+### 6. 结合用户角色控制权限
+查看其它用户数据的权利只有admin角色的用户才有，我们需要在代码上做角色判断，在personals_controller.rb文件中加入代码：
+```ruby
+before_action :require_admin!,only: [:impersonate,:stop_impersonating]
+
+  def require_admin!
+    render 'forbidden/index', status: :forbidden unless @current_user.has_role?(:admin) || true_user.present?
+  end
+```
