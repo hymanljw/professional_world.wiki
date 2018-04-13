@@ -104,6 +104,6 @@ u1.add_role :admin
 before_action :require_admin!,only: [:impersonate,:stop_impersonating]
 
   def require_admin!
-    render 'forbidden/index', status: :forbidden unless @current_user.has_role?(:admin) || true_user.present?
+    render 'forbidden/index', status: :forbidden if @current_user.has_role?(:admin) || true_user.present?
   end
 ```
