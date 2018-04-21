@@ -65,3 +65,62 @@ end
 `NotifyController`继承于`FayeRails`提供的`Controller`，匹配到`channel`后，可以在不同的事物中执行相应的操作，在demo中我只是输出日志而已。`subscribe`客户端订阅（连接）channnel，`unsubscribe`客户端取消订阅（断连接），`publish`客户端发布消息。
 
 除了`monitor`方法来监控订阅发布动作以外，`FayeRails`还提供了`observe`和`filter`。`observe`监控模型的变化，`filter`对消息进入、发出进行监控。详细看[官方README](https://github.com/jamesotron/faye-rails)。
+### 6.增加`MessagesController`作为消息发送与接收的页面地址
+```ruby
+# app/controllers/messges_controller.rb
+class MessagesController < ApplicationController
+  def new
+    @message = ""
+  end
+end
+```
+```ruby
+#配置好路由 config/routes.rb
+ resources :messages,only: [:new]
+```
+增加对应的页面`app/views/messages/new.html.erb`
+```html
+<div class="container container-white">
+  <form id="message_publisher">
+    <div class="padding-box">
+      <div>发布消息</div>
+      <input type="hidden" id="message_channel" value="/notify/aaa">
+      <textarea id="message_body" placeholder="推送给用户的消息"></textarea>
+      <button id="message_submit">提交</button>
+    </div>
+  </form>
+</div>
+<script>
+    $(function(){
+       // 新建一个client，并订阅（连接）channel（'/notify/aaa'）
+        var client = new Faye.Client('http://'+window.location.host+'/faye');
+        client.subscribe("/notify/aaa",function(data){
+            alert(data.content);
+        });
+       
+        $('#message_submit').click(function(event){
+            event.preventDefault();
+            var msg_body = $('#message_body').val();
+            // 通过client发布（推送）消息
+            var publication;
+            publication = client.publish('/notify/aaa',{
+                content: msg_body,
+                token: '123456'
+            });
+            publication.callback(function(data) {
+                console.info(data);
+            });
+            publication.errback(function(error) {
+                console.info(error);
+            });
+      });
+    });
+</script>
+```
+
+***
+
+在这个demmo中我只是利用faye简单实现了浏览器页面通过faye.js连接faye_server的channel，这是一种Sub-Pub的连接方式。只要是订阅（连接）了相应的channel，就能收到来自channel的消息，消息处理的方式也可以在`subscribe`的回调函数里自定义。
+
+
+# 二、CCP中faye使用的场景
