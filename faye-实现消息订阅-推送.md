@@ -117,7 +117,10 @@ end
     });
 </script>
 ```
-
+在这之前先要在`application.js`文件中引入`faye.js`
+```js
+//= require faye
+```
 ***
 
 在这个demmo中，我只是利用faye组件简单实现了消息的订阅与发布功能，浏览器页面通过faye.js连接faye_server的channel，这是一种Sub-Pub的连接方式。只要是订阅（连接）了相应的channel，就能收到来自channel的消息，消息处理的方式也可以在`subscribe`的回调函数里自定义。
