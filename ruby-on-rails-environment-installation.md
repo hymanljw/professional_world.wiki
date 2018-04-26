@@ -13,11 +13,19 @@
   # only for Mac  安装系统需要的包
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 $ brew install libxml2 libxslt libiconv
-（sudo apt-get install libxslt-dev libxml2-dev  #？？？？）
 
+---------------------------------------------------------------
   #for all 安装 RVM
 $ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
 $ curl -sSL https://get.rvm.io | bash -s stable
     ## 如果上面的连接失败，可以尝试: 
 $ curl -L https://raw.githubusercontent.com/wayneeseguin/rvm/master/binscripts/rvm-installer | bash -s stable
+```
+```shell
+  #载入rvm环境
+$ source ~/.rvm/scripts/rvm（或者新开一个终端）
+  #修改 RVM 下载 Ruby 的源，到 Ruby China 的镜像(国内镜像更方便，你懂的）
+$ echo "ruby_url=https://cache.ruby-china.org/pub/ruby" > ~/.rvm/user/db
+  #检查一下是否安装正确
+$ rvm -v
 ```
